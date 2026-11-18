@@ -75,7 +75,7 @@ Lint with `luacheck` or the `lua-language-server` (configured in `.luarc.json` â
 ### Mappings
 - `<leader>` is `Space`.
 - NvChad base mappings are loaded via `require "nvchad.mappings"` at the top of `mappings.lua`; custom mappings follow.
-- File-type-specific mappings (e.g., `<F5>` to source a Lua file) are registered inside `FileType` autocommands, not at the top level.
+- File-type-specific mappings (e.g., `<F5>` to source a Lua file) are registered inside `FileType` autocommands in `lua/autocmds.lua`, not in `mappings.lua`: `init.lua` loads `mappings.lua` via `vim.schedule`, after the startup buffer's `FileType` event, so they would be missing for `nvim foo.lua`.
 - DAP mappings use `<leader>d*`; Harpoon uses `<leader>q*` and `<leader>1`â€“`4`.
 
 ### Copilot authentication (GitHub Enterprise)
