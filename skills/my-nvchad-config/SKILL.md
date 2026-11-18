@@ -108,7 +108,8 @@ spell/                LaTeX/English spell files.
 - `<leader>` is `Space`. NvChad base mappings load first via
   `require "nvchad.mappings"`, then custom mappings.
 - File-type-specific mappings (e.g. `<F5>` to source a Lua file) live inside `FileType`
-  autocommands, not at top level.
+  autocommands in `lua/autocmds.lua`, not in `mappings.lua` (which loads via `vim.schedule`,
+  after the startup buffer's `FileType`, so `nvim foo.lua` would miss them).
 - DAP mappings use `<leader>d*`; Harpoon uses `<leader>q*` and `<leader>1`–`4`.
 
 **MCP integration**
