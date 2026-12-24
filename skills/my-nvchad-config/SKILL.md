@@ -89,6 +89,11 @@ spell/                LaTeX/English spell files.
   you first remove jedi — they conflict.
 - Neovim ≥ 0.11 uses `vim.lsp.enable(servers)`; older uses `lspconfig[lsp].setup {}`.
 
+**Completion (blink.cmp)**
+- Completion is blink.cmp from NvChad, extended in `lua/plugins/init.lua`. The menu
+  doesn't auto-show; `<C-space>` opens it.
+- nvim-cmp sources (`cmp-dap`, Avante) go through `blink.compat`. Don't add nvim-cmp back.
+
 **Formatting (conform.nvim)**
 - Format-on-save is on (`BufWritePre`, 5s timeout, LSP fallback).
 - LaTeX formatting is intentionally **disabled** (latexindent issues). Don't re-enable

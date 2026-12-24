@@ -8,6 +8,11 @@ return {
     end,
   },
   {
+    "rcarriga/cmp-dap", -- DAP completion source for blink.cmp (via blink.compat), see plugins/init.lua
+    ft = { "dap-repl", "dapui_watches", "dapui_hover" },
+    dependencies = { "saghen/blink.compat" },
+  },
+  {
     "rcarriga/nvim-dap-ui",
     ft = { "python", "rust" },
     dependencies = {

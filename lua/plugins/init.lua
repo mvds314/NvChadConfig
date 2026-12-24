@@ -535,23 +535,38 @@ return {
   -- },
   -- TODO: get more out of this plugin, maybe integrate copilot completions into it?
   {
-    "hrsh7th/nvim-cmp", -- https://github.com/NvChad/NvChad/discussions/2193
-    dependencies = { "rcarriga/cmp-dap" },
-    opts = function()
-      local conf = require "nvchad.configs.cmp"
-      conf.completion = {
-        autocomplete = false,
-      }
-      conf.enabled = function()
-        return vim.api.nvim_buf_get_option(0, "buftype") ~= "prompt" or require("cmp_dap").is_dap_buffer()
-      end
-      require("cmp").setup.filetype({ "dap-repl", "dapui_watches", "dapui_hover" }, {
-        sources = {
-          { name = "dap" },
+    "saghen/blink.cmp", -- extends NvChad's spec; NvChad switched from nvim-cmp to blink.cmp
+    dependencies = { "saghen/blink.compat" },
+    opts = {
+      completion = { menu = { auto_show = false } }, -- open the menu with <C-space>
+      sources = {
+        per_filetype = {
+          ["dap-repl"] = { "dap" },
+          dapui_watches = { "dap" },
+          dapui_hover = { "dap" },
+          AvanteInput = { inherit_defaults = true, "avante_commands", "avante_mentions", "avante_shortcuts" },
+          AvantePromptInput = { inherit_defaults = true, "avante_prompt_mentions" },
         },
-      })
-      return conf
-    end,
+        -- nvim-cmp sources registered by cmp-dap and avante.nvim, bridged by blink.compat
+        providers = {
+          dap = { name = "dap", module = "blink.compat.source" },
+          avante_commands = { name = "avante_commands", module = "blink.compat.source", score_offset = 90 },
+          avante_mentions = { name = "avante_mentions", module = "blink.compat.source", score_offset = 1000 },
+          avante_shortcuts = { name = "avante_shortcuts", module = "blink.compat.source", score_offset = 1000 },
+          avante_prompt_mentions = {
+            name = "avante_prompt_mentions",
+            module = "blink.compat.source",
+            score_offset = 1000,
+          },
+        },
+      },
+    },
+  },
+  {
+    "saghen/blink.compat",
+    version = "2.*",
+    lazy = true,
+    opts = {},
   },
   {
     "equalsraf/neovim-gui-shim", --https://github.com/equalsraf/neovim-qt#why-are-the-gui-commands-missing
@@ -564,9 +579,6 @@ return {
   --     require "configs.lspconfig"
   --   end,
   -- },
-
-  -- test new blink
-  -- { import = "nvchad.blink.lazyspec" },
 
   -- {
   -- 	"nvim-treesitter/nvim-treesitter",

@@ -60,6 +60,10 @@ Lint with `luacheck` or the `lua-language-server` (configured in `.luarc.json` â
 - Python uses **jedi-language-server** for completion/navigation and **ruff** (via null-ls/conform) for linting/formatting. Do **not** add pyright/basedpyright without removing jedi to avoid conflicts.
 - Neovim â‰¥ 0.11: uses `vim.lsp.enable(servers)`; older: `lspconfig[lsp].setup {}`.
 
+### Completion (blink.cmp)
+- Completion is **blink.cmp** from NvChad, extended in `lua/plugins/init.lua`. The menu does not auto-show; `<C-space>` opens it.
+- nvim-cmp sources (`cmp-dap`, Avante) go through `blink.compat`. Do **not** add nvim-cmp back.
+
 ### Formatting (conform.nvim)
 - Format-on-save is enabled (`BufWritePre`) with a 5 s timeout and LSP fallback.
 - LaTeX formatting is intentionally disabled (latexindent issues); do not re-enable without testing.

@@ -9,9 +9,9 @@ return {
     build = ":Copilot auth", -- will prompt login on first install
     opts = {
       auth_provider_url = vim.env.COPILOT_AUTH_PROVIDER_URL, -- e.g. set in your shell profile; nil = github.com
-      -- Keep ghost-text off if you prefer nvim-cmp (see section 3), or enable here:
+      -- Ghost-text suggestions (blink.cmp has no Copilot source configured):
       suggestion = {
-        enabled = true, -- set to false if you’ll use copilot-cmp
+        enabled = true,
         auto_trigger = true,
         -- Don’t bind <Tab> (NvChad uses it). We’ll map our own keys in config below.
         keymap = {
@@ -282,7 +282,7 @@ return {
       "MunifTanjim/nui.nvim",
       --- The below dependencies are optional,
       "nvim-telescope/telescope.nvim", -- for file_selector provider telescope
-      "hrsh7th/nvim-cmp", -- autocompletion for avante commands and mentions
+      "saghen/blink.compat", -- exposes avante's nvim-cmp sources (commands, mentions) to blink.cmp
       -- "stevearc/dressing.nvim", -- for input provider dressing
       -- "nvim-tree/nvim-web-devicons", -- or echasnovski/mini.icons
       "zbirenbaum/copilot.lua", -- for providers='copilot'
